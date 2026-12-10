@@ -12,10 +12,15 @@ import java.time.LocalDateTime;
 @RequestMapping("/api/example")
 @Tag(name = "Example", description = "This is the example controller response")
 public class ExampleController {
+    private final ExampleService exampleService;
+
+    public ExampleController(ExampleService exampleService) {
+        this.exampleService = exampleService;
+    }
 
     @GetMapping
     @Operation(summary = "Returns an example string.")
     public ExampleRecord sayHello() {
-        return new ExampleRecord("Hello from Spring Boot!", LocalDateTime.now());
+        return exampleService.sayHello();
     }
 }
